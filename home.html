@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Pertiwi Kuningan - Sekolah Pusat Keunggulan</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+
+    /* Konten utama disembunyikan dulu */
+    #main-content {
+      display: none;
+      padding: 20px;
+    }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1d4ed8;
+            --accent: #3b82f6;
+            --gradient-start: #3b82f6;
+            --gradient-end: #6366f1;
+        }
+        
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+        }
+        
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+        
+        
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(37, 99, 235, 0.2) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            filter: blur(40px);
+            z-index: -1;
+            animation: blob-morph 20s infinite alternate;
+        }
+        
+        @keyframes blob-morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg); }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            100% { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; transform: rotate(360deg); }
+        }
+        
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        
+        .hover-3d {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .hover-3d:hover {
+            transform: perspective(1000px) rotateY(10deg) rotateX(5deg) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+       
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .btn-magic {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .btn-magic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.6s;
+            z-index: -1;
+        }
+        .btn-magic:hover::before {
+            left: 100%;
+        }
+        
+       
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .particles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+      
+        .shape-blur {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        .glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+        
+        
+        .morph-shape {
+            animation: morph 12s ease-in-out infinite;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        
+        /* 3D Card */
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .card-3d-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(10deg);
+        }
+        
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 1rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Neon Effect */
+        .neon-text {
+            text-shadow: 0 0 5px rgba(59, 130, 246, 0.5), 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Floating Circles */
+        .floating-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .floating-circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(59, 130, 246, 0.1);
+            animation: float-circle 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+        @keyframes float-circle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 50%;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 30%;
+            }
+        }
+        
+        /* Custom Checkbox */
+        .custom-checkbox {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .custom-checkbox input {
+            opacity: 0;
+            position: absolute;
+            cursor: pointer;
+        }
+        .custom-checkbox .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            opacity: 1;
+        }
+        
+        /* Custom Radio */
+        .custom-radio {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .custom-radio input {
+            opacity: 0;
+            position: absolute;
+            cursor: pointer;
+        }
+        .custom-radio .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #3b82f6;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .custom-radio input:checked ~ .checkmark {
+            opacity: 1;
+        }
+        
+        /* Animated Underline */
+        .animated-underline {
+            position: relative;
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        .animated-underline:hover::after {
+            width: 100%;
+        }
+        
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Glitch Effect */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+        .glitch:hover {
+            animation: glitch 0.5s linear infinite;
+        }
+        
+        /* Liquid Fill Effect */
+        .liquid-fill {
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.3), rgba(99, 102, 241, 0.3));
+            transform: translateY(100%);
+            transition: transform 0.6s ease;
+            z-index: -1;
+        }
+        .liquid-fill:hover::before {
+            transform: translateY(0);
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #3b82f6;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        .cursor-outline {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            mix-blend-mode: difference;
+        }
+        .reaper {
+            margin-top: -150px;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kotak {
+    height: 400px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: start;
+}
+
+.kartu {
+    width: 80px;
+    border-radius: .75rem;
+    background-size: cover;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 2rem;
+    margin: 0 10px;
+    display: flex;
+    align-items: flex-end;
+    transition: .6s cubic-bezier(.28,-0.03,0,.99);
+    box-shadow: 0px 10px 30px -5px rgba(0,0,0,0.8);
+}
+
+.kartu > .row {
+    color: white;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.kartu > .row > .icon {
+    background:transparent;
+    color: white;
+    border-radius: 50%;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px;
+}
+
+.kartu > .row > .description {
+    display: flex;
+    font-size: 16px;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+    height: 80px;
+    width: 520px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition-delay: .3s;
+    transition: all .3s ease;
+}
+
+.description p {
+    color: #b0b0ba;
+    padding-top: 5px;
+}
+
+.description h4 {
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+input {
+    display: none;
+}
+
+input:checked + label {
+
+    width: 600px;
+}
+
+input:checked + label .description {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+.kartu[for="c1"] {
+    background-image: url('kolam.jpeg');
+}
+.kartu[for="c2"] {
+    background-image: url('bengkeltkr.jpg.jpeg');
+}
+.kartu[for="c3"] {
+    background-image: url('lab tsm.png');
+}
+.kartu[for="c4"] {
+    background-image: url('lab vr.jpg');
+}
+.kartu[for="c5"] {
+    background-image: url('lpd (1).jpeg');
+}
+.kartu[for="c6"] {
+    background-image: url('lab software.jpg');
+}
+video::-internal-media-controls-overlay-cast-button {
+    display: none;
+}
+@media screen and (max-width: 768px) {
+  .reaper {
+    margin-top: 0;
+    height: auto;
+    display: block;
+    padding: 1rem;
+  }
+  .kotak {
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+  }
+  .kartu {
+    width: 100% !important;
+    margin: 10px 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+  .kartu > .row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .kartu > .row > .description {
+    width: 100%;
+    height: auto;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  input:checked + label {
+    width: 100% !important;
+  }
+}
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    
+    <!-- Particle Background -->
+    <ul class="particles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    
+    <!-- Floating Circles -->
+    <ul class="floating-circles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    
+    <!-- Blob Background Elements -->
+    <div class="blob top-0 -left-40"></div>
+    <div class="blob bottom-0 -right-40"></div>
+    
+    <!-- Shape Elements -->
+    <div class="shape-blur w-80 h-80 bg-blue-400 rounded-full top-20 right-20"></div>
+    <div class="shape-blur w-96 h-96 bg-indigo-400 rounded-full bottom-20 left-20"></div>
+    
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 transition-all duration-500 shadow-sm hover:shadow-lg border-b border-gray-100">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 hover:rotate-0 transition duration-500 glow">
+                        <span class="text-white font-bold text-xl"><img src="logo.png" alt="SMK Pertiwi Kuningan" class="w-8 h-8"></span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold gradient-text">SMK PERTIWI KUNINGAN</h1>
+                        <p class="text-xs text-blue-400 font-medium">Sekolah Pusat Keunggulan</p>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Beranda
+                    </a>
+                    <a href="#profil" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Profil
+                    </a>
+                    <a href="#jurusan" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Jurusan
+                    </a>
+                    <a href="#fasilitas" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Fasilitas
+                    </a>
+                    <a href="#prestasi" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Prestasi
+                    </a>
+                    <a href="#kontak" class="nav-link relative group text-gray-700 hover:text-blue-600 transition animated-underline">
+                        Kontak
+                    </a>
+                    <a href="#daftar" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full font-medium shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105 btn-magic glow">
+                        Daftar Sekarang
+                    </a>
+                </div>
+                
+                <button id="menu-toggle" class="lg:hidden text-blue-600 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/100 backdrop-blur-sm py-4 px-6 shadow-xl rounded-b-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="nav-link-mobile px-4 py-2 rounded-lg bg-blue-50 text-blue-600 font-medium">Beranda</a>
+                <a href="#profil" class="nav-link-mobile px-4 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Profil</a>
+                <a href="#jurusan" class="nav-link-mobile px-4 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Jurusan</a>
+                <a href="#fasilitas" class="nav-link-mobile px-4 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Fasilitas</a>
+                <a href="#prestasi" class="nav-link-mobile px-4 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Prestasi</a>
+                <a href="#kontak" class="nav-link-mobile px-4 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition">Kontak</a>
+                <a href="#daftar" class="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full font-medium text-center shadow hover:shadow-md transition mt-2 glow">
+                    Daftar Sekarang
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 opacity-90 z-0"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0" data-aos="fade-right" data-aos-delay="100">
+                    <div class="inline-block px-4 py-1 bg-white rounded-full shadow-md mb-6 glow">
+                        <span class="text-sm font-medium text-blue-600">Sekolah Pusat Keunggulan</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 title-font leading-tight">
+                        <span class="gradient-text neon-text">SMK Pertiwi Kuningan -</span><br>
+                        <span class="text-gray-800">Sekolah Pusat Unggulan</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg">SMK Pertiwi Kuningan Tempatnya Generasi Digital Unggul, Kompeten, dan Hadir Dengan Kurikulum Berbasis Industri Untuk Mencetak Lulusan Siap Kerja dengan Budaya Industri.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#jurusan" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full font-bold shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105 btn-magic glow flex items-center justify-center">
+                            <span>Jurusan</span>
+                            <svg class="w-5 h-5 ml-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="sekolah.png">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </a>
+                        <a href="#daftar" class="px-8 py-3 bg-white text-blue-600 border-2 border-blue-600 rounded-full font-bold shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105 flex items-center justify-center glow">
+                            <span>Daftar >></span>
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="sekolah.png">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center space-x-6">
+                        <div class="flex -space-x-2">
+                            <img src="download.jpg" alt="Student" class="w-10 h-10 rounded-full border-2 border-white shadow">
+                            <img src="download (1).jpg" alt="Student" class="w-10 h-10 rounded-full border-2 border-white shadow">
+                            <img src="download (2).jpg" alt="Student" class="w-10 h-10 rounded-full border-2 border-white shadow">
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Lebih dari <span class="text-blue-600 font-bold">12,200+</span> siswa telah bergabung</p>
+                            <div class="flex mt-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="ml-2 text-sm font-medium">4.9/5 (320 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left" data-aos-delay="200">
+                    <div class="relative floating">
+                        <div class="absolute -top-8 -left-8 w-32 h-32 bg-blue-400 rounded-full opacity-20 animate-pulse"></div>
+                        <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-indigo-600 rounded-full opacity-20 animate-pulse"></div>
+                        
+                        <div class="relative glass rounded-3xl overflow-hidden shadow-2xl hover-3d morph-shape">
+                            <img src="sekolah.gif" alt="Students" class="w-full h-auto">
+                            
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-900/80 to-transparent p-6">
+                                <h3 class="text-xl font-bold text-white">Siswa SMK Pertiwi Kuningan</h3>
+                                <p class="text-blue-200">Belajar dengan kurikulum berbasis industri</p>
+                            </div>
+                            
+                            <div class="absolute -top-5 -right-5 bg-white p-3 rounded-full shadow-xl animate__animated animate__pulse animate__infinite">
+                                <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-medal text-xl"></i>
+                                </div>
+                                <div class="absolute -bottom-2 -left-2 bg-yellow-400 text-blue-900 text-xs font-bold px-2 py-1 rounded-full">Akreditasi A</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-16">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="fill-current text-blue-100"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="fill-current text-blue-100"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="fill-current text-white"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Profil Sekolah -->
+    <section id="profil" class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-100 rounded-full opacity-20 -mr-32 -mt-32"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-200 rounded-full opacity-10 -ml-64 -mb-64"></div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-4 glow">Tentang Kami</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6 title-font">Profil <span class="gradient-text neon-text">SMK Pertiwi Kuningan</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Sebagai sekolah kejuruan berbasis teknologi, kami berkomitmen untuk menghasilkan lulusan yang kompeten dan berkarakter.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3 card-3d" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-3d-inner p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mb-6 glow">
+                            <i class="fas fa-eye text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Visi Kami</h3>
+                        <p class="text-gray-600">"Mewujudkan Lulusan SMK Pertiwi Kuningan Memiliki Akhlak Mulia, Berjiwa Wirausaha, Kompeten, dan Berprestasi Pada Tahun 2025."</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3 card-3d" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-3d-inner p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mb-6 glow">
+                            <i class="fas fa-bullseye text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Misi Kami</h3>
+                        <ul class="text-gray-600 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Membentuk Lulusan Yang Beriman Dan Bertakwa Kepada Tuhan Yang Maha Esa</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Menyiapkan Tamatan Yang Mandiri dan Mengembangkan Kemampuan Berwirausaha Dengan Menghasilkan Produk Kreatif</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>Memiliki Kecakapan <i>Hardskill</i> Dan <i>Softskill</i> Berstandar Industri dan Dunia Kerja</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3 card-3d" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-3d-inner p-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mb-6 glow">
+                            <i class="fas fa-trophy text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Prestasi</h3>
+                        <p class="text-gray-600 mb-4">Kami telah meraih berbagai prestasi di tingkat regional dan nasional dalam bidang akademik maupun non-akademik.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="text-center">
+                                <span class="text-3xl font-bold text-blue-600">15+</span>
+                                <p class="text-sm text-gray-500">Penghargaan</p>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-3xl font-bold text-blue-600">98%</span>
+                                <p class="text-sm text-gray-500">Penyerapan Kerja</p>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-3xl font-bold text-blue-600">50+</span>
+                                <p class="text-sm text-gray-500">Mitra Industri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jurusan -->
+    <section id="jurusan" class="py-20 bg-gradient-to-br from-blue-50 to-blue-100 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-20 left-20 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute top-20 right-20 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+            <div class="absolute bottom-20 left-1/2 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-white text-blue-600 rounded-full text-sm font-medium mb-4 shadow-sm glow">Program Unggulan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6 title-font">Program <span class="gradient-text neon-text">Keahlian</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Kami menawarkan berbagai program keahlian yang dirancang untuk memenuhi kebutuhan industri digital saat ini.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Rekayasa Perangkat Lunak -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="rpl.jpg">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-laptop-code text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Rekayasa Perangkat Lunak</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari pengembangan aplikasi berbasis web, mobile, dan desktop dengan teknologi terkini.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Web Development</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Mobile App</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">UI/UX Design</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Teknik Komputer & Jaringan -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="tkj.jpg" alt="TKJ" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-network-wired text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Teknik Komputer & Jaringan</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari perancangan, instalasi, dan pemeliharaan jaringan komputer serta sistem keamanannya.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Networking</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Cyber Security</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Server Admin</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Teknik Sepeda Motor -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="tsm.jpg" alt="Teknik Sepeda Motor" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-motorcycle text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Teknik Sepeda Motor</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari otomotif kendaraan roda 2 dengan fokus pada perbaikan, perawatan, dan modifikasi sepeda motor.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Engine Repair</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Electrical System</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Chassis</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Teknik Kendaraan Ringan -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="1.jpeg" alt="tkr" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-car text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Teknik Kendaraan Ringan</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari teknologi otomotif kendaraan ringan termasuk sistem mesin, kelistrikan, dan elektronik kendaraan.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Engine System</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Transmission</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Brake System</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Teknik Ototronik -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="Ototronik.jpg" alt="Teknik Ototronik" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-car-battery text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Teknik Ototronik</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari sistem elektronik otomotif termasuk sistem kontrol, sensor, dan aktuator pada kendaraan modern.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Electronics</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Control System</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Diagnostic Tools</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Layanan Perbankan -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition duration-500 group gradient-border" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="lpp.jpg" alt="Layanan Perbankan" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl flex items-center justify-center mr-4 glow">
+                                <i class="fas fa-piggy-bank text-xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Layanan Perbankan</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Mempelajari operasional perbankan, keuangan, dan layanan finansial dengan teknologi digital banking.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Banking Operation</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Financial Service</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-medium">Digital Banking</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            Selengkapnya
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas -->
+      <section id="fasilitas" class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full opacity-10 -mr-64 -mt-64"></div>
+
+      <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-4 glow">Infrastruktur</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6 title-font">Fasilitas <span class="gradient-text neon-text">Unggulan</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Kami menyediakan fasilitas modern untuk mendukung proses belajar mengajar yang optimal.</p>
+            </div>
+   <div class="reaper">
+        <div class="kotak">
+            <input type="radio" name="slide" id="c1" checked>
+            <label for="c1" class="kartu">
+                <div class="row">
+                    <div class="icon">1</div>
+                    <div class="description">
+                        <h4>Kolam Renang</h4>
+                        <p>Digumakan untuk praktek olahraga renang</p>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c2" >
+            <label for="c2" class="kartu">
+                <div class="row">
+                    <div class="icon">2</div>
+                    <div class="description">
+                        <h4>Bengkel teknik kendaraan ringan</h4>
+                        <p>Mempelajari teknologi otomotif kendaraan ringan termasuk sistem mesin, kelistrikan, dan elektronik kendaraan.</p>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c3" >
+            <label for="c3" class="kartu">
+                <div class="row">
+                    <div class="icon">3</div>
+                    <div class="description">
+                        <h4>bengkel tsm</h4>
+                        <p>Mempelajari teknologi otomotif kendaraan roda dua termasuk sistem mesin dan kelistrikan.</p>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c4" >
+            <label for="c4" class="kartu">
+                <div class="row">
+                    <div class="icon">4</div>
+                    <div class="description">
+                        <h4>Lab vr</h4>
+                        <p>mempelajari teknology</p>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c5" >
+            <label for="c5" class="kartu">
+                <div class="row">
+                    <div class="icon">5</div>
+                    <div class="description">
+                        <h4>Layanan perbankan</h4>
+                        <p>Mempelajari pengolaan dana,metode transaksi dan oprasional dalam sistem perbankkan</p>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c6" >
+            <label for="c6" class="kartu">
+                <div class="row">
+                    <div class="icon">6</div>
+                    <div class="description">
+                        <h4>Lab. software</h4>
+                        <p>Mempelajari pengembangan aplikasi berbasis web, mobile, dan desktop dengan teknologi terkini</p>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+                <div class="relative group overflow-hidden rounded-2xl shadow-xl" data-aos="fade-right">
+                    <img src="aul.jpeg" alt="GOR" class="w-full h-96 object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">gedung olahraga</h3>
+                        <p class="mb-4">Fasilitas olahraga indoor lengkap untuk mendukung pengembangan fisik siswa.</p>
+                        <a href="#" class="inline-flex items-center font-medium hover:underline">
+                            Lihat Galeri
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-2xl shadow-xl" data-aos="fade-left">
+                    <img src="lab coe.jpg" alt="Lab Komputer" class="w-full h-96 object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Lab coe</h3>
+                        <p class="mb-4">Fasilitas komputer modern dengan spesifikasi tinggi untuk pembelajaran teknologi.</p>
+                        <a href="#" class="inline-flex items-center font-medium hover:underline">
+                            Lihat Galeri
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi -->
+    <section id="prestasi" class="py-20 bg-blue-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-20 left-20 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute top-20 right-20 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-white/20 text-white rounded-full text-sm font-medium mb-4 glow">Pencapaian</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-6 title-font">Prestasi <span class="gradient-text neon-text">Sekolah</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-400 to-blue-200 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-blue-200 max-w-3xl mx-auto">Berbagai prestasi yang telah diraih oleh siswa-siswi SMK Pertiwi Kuningan di tingkat regional dan nasional.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white/10 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-5xl font-bold text-yellow-400 mb-4">15+</div>
+                    <h3 class="text-xl font-bold mb-3">Penghargaan</h3>
+                    <p class="text-blue-200">Juara dalam berbagai kompetisi teknologi tingkat nasional</p>
+                </div>
+                
+                <div class="bg-white/10 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-5xl font-bold text-yellow-400 mb-4">98%</div>
+                    <h3 class="text-xl font-bold mb-3">Penyerapan Kerja</h3>
+                    <p class="text-blue-200">Lulusan langsung bekerja di perusahaan mitra</p>
+                </div>
+                
+                <div class="bg-white/10 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-5xl font-bold text-yellow-400 mb-4">50+</div>
+                    <h3 class="text-xl font-bold mb-3">Mitra Industri</h3>
+                    <p class="text-blue-200">Perusahaan yang bekerja sama dengan sekolah</p>
+                </div>
+                
+                <div class="bg-white/10 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-5xl font-bold text-yellow-400 mb-4">A</div>
+                    <h3 class="text-xl font-bold mb-3">Akreditasi</h3>
+                    <p class="text-blue-200">Nilai akreditasi tertinggi dari BAN-SM</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">Prestasi Terbaru</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-yellow-400 text-blue-900 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Juara 1 LKS TKJ Tingkat Provinsi</h4>
+                                <p class="text-blue-200">Tim TKJ kami meraih juara 1 dalam Lomba Kompetensi Siswa Provinsi Jawa Barat 2023</p>
+                                <div class="flex items-center mt-2 text-sm text-yellow-300">
+                                    <span>Mei 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <i class="fas fa-medal mr-1"></i>
+                                    <span>Gold Medal</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gray-300 text-blue-900 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Finalis Olimpiade TIK Nasional</h4>
+                                <p class="text-blue-200">Siswa kami menjadi finalis Olimpiade TIK Nasional tahun 2022</p>
+                                <div class="flex items-center mt-2 text-sm text-gray-300">
+                                    <span>November 2022</span>
+                                    <span class="mx-2">•</span>
+                                    <i class="fas fa-award mr-1"></i>
+                                    <span>Finalis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10 shadow-lg" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6">Penghargaan</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-green-400 text-blue-900 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Sekolah Adiwiyata</h4>
+                                <p class="text-blue-200">Penghargaan Sekolah Adiwiyata Tingkat Kabupaten Kuningan 2021</p>
+                                <div class="flex items-center mt-2 text-sm text-green-300">
+                                    <span>Agustus 2021</span>
+                                    <span class="mx-2">•</span>
+                                    <i class="fas fa-certificate mr-1"></i>
+                                    <span>Sertifikat</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-400 text-blue-900 w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4 mt-1">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Inovasi Teknologi Terbaik</h4>
+                                <p class="text-blue-200">Produk inovasi siswa kami meraih penghargaan di ajang IT Expo 2023</p>
+                                <div class="flex items-center mt-2 text-sm text-blue-300">
+                                    <span>Maret 2023</span>
+                                    <span class="mx-2">•</span>
+                                    <i class="fas fa-star mr-1"></i>
+                                    <span>Best Innovation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-20 right-20 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-20 left-20 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-4 glow">Testimoni</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6 title-font">Apa Kata <span class="gradient-text neon-text">Mereka?</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Testimoni dari alumni dan mitra industri tentang SMK Pertiwi Kuningan.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <img src="download.jpg" alt="Testimoni" class="w-14 h-14 rounded-full border-4 border-white shadow-lg mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Diana Putri</h4>
+                            <p class="text-blue-600 text-sm">Alumni RPL 2020</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Pendidikan di SMK Pertiwi Kuningan sangat aplikatif. Saya langsung bisa bekerja sebagai web developer setelah lulus berkat kompetensi yang diajarkan."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <img src="download (1).jpg" alt="Testimoni" class="w-14 h-14 rounded-full border-4 border-white shadow-lg mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Rizki Maulana</h4>
+                            <p class="text-blue-600 text-sm">Alumni TKJ 2019</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Fasilitas lab jaringan di sekolah sangat lengkap. Saya sekarang bekerja sebagai network engineer di perusahaan telekomunikasi besar."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition duration-500 transform hover:-translate-y-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-6">
+                        <img src="download (2).jpg" alt="Testimoni" class="w-14 h-14 rounded-full border-4 border-white shadow-lg mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Budi Santoso</h4>
+                            <p class="text-blue-600 text-sm">HRD PT. Teknologi Maju</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Kami rutin merekrut lulusan SMK Pertiwi Kuningan karena kompetensi teknis dan soft skill mereka yang sudah memenuhi standar industri."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 flex flex-wrap justify-center gap-4" data-aos="fade-up">
+                <img src="download (4).png" alt="Google" class="h-12 opacity-70 hover:opacity-100 transition">
+                <img src="download (3).jpg" alt="Microsoft" class="h-12 opacity-70 hover:opacity-100 transition">
+                <img src="download (5).png" alt="Amazon" class="h-12 opacity-70 hover:opacity-100 transition">
+                <img src="download (6).png" alt="Telkom" class="h-12 opacity-70 hover:opacity-100 transition">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Daftar -->
+    <section id="daftar" class="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-20 left-20 w-64 h-64 bg-white rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+            <div class="absolute bottom-20 right-20 w-64 h-64 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-6 title-font">Bergabunglah Dengan <span class="text-yellow-300">Kami</span></h2>
+                <p class="text-xl text-blue-100 max-w-3xl mx-auto">Daftarkan diri Anda sekarang dan jadilah bagian dari generasi digital yang kompeten.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20 p-8 shadow-2xl" data-aos="zoom-in">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Informasi Pendaftaran</h3>
+                        <ul class="space-y-4 text-blue-100">
+                            <li class="flex items-start">
+                                <i class="fas fa-calendar-alt text-yellow-300 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-bold">Periode Pendaftaran</p>
+                                    <p>1 Januari - 30 Juni 2024</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-file-alt text-yellow-300 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-bold">Persyaratan</p>
+                                    <p>Fotokopi ijazah, raport, dan akta kelahiran</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-money-bill-wave text-yellow-300 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-bold">Biaya Pendaftaran</p>
+                                    <p><b>GRATIS</b> Biaya SPP & DSP</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Nama Lengkap" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:border-transparent placeholder-blue-200">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Email" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:border-transparent placeholder-blue-200">
+                            </div>
+                            <div>
+                                <input type="tel" placeholder="Nomor Telepon" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:border-transparent placeholder-blue-200">
+                            </div>
+                            <div>
+                                <select class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 focus:border-transparent text-blue-100">
+                                    <option value="" disabled selected>Pilih Jurusan</option>
+                                    <option value="rpl">Rekayasa Perangkat Lunak</option>
+                                    <option value="tkj">Teknik Komputer & Jaringan</option>
+                                    <option value="tsm">Teknik Sepeda Motor</option>
+                                    <option value="tkr">Teknik Kendaraan Ringan</option>
+                                    <option value="ototronik">Teknik Ototronik</option>
+                                    <option value="perbankan">Layanan Perbankan</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center">
+                                <label class="custom-checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkmark"><i class="fas fa-check text-xs"></i></span>
+                                </label>
+                                <span class="text-blue-200 text-sm">Saya setuju dengan syarat dan ketentuan</span>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                                Daftar Sekarang!
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-20 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-4 glow">Hubungi Kami</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-6 title-font">Informasi <span class="gradient-text neon-text">Kontak</span></h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Silakan hubungi kami untuk informasi lebih lanjut tentang pendaftaran dan program kami.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Kontak Sekolah</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Alamat</h4>
+                                    <p class="text-gray-600">Jl. Siliwangi No.26A,Kasturi, Kabupaten Kuningan, Jawa Barat 45521</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Telepon</h4>
+                                    <p class="text-gray-600">(0232) 875135</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Email</h4>
+                                    <p class="text-gray-600">info@smkpertiwi-kng.sch.id</p>
+                                    <p class="text-gray-600">ppdb@smkpertiwi-kng.sch.id</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 p-3 rounded-xl mr-4">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Jam Operasional</h4>
+                                    <p class="text-gray-600">Senin - Jumat: 07.00 - 16.00 WIB</p>
+                                    <p class="text-gray-600">Sabtu: 08.00 - 12.00 WIB</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-gray-800 mb-4">Media Sosial</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300 transform hover:-translate-y-1">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-blue-400 hover:bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300 transform hover:-translate-y-1">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-pink-600 hover:bg-pink-700 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300 transform hover:-translate-y-1">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-blue-700 hover:bg-blue-800 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300 transform hover:-translate-y-1">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300 transform hover:-translate-y-1">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-xl h-full">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Nama Anda" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Email" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent">
+                            </div>
+                            <div>
+                                <input type="text" placeholder="Subjek" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent">
+                            </div>
+                            <div>
+                                <textarea rows="4" placeholder="Pesan Anda" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peta -->
+    <div class="h-96 bg-gray-200 overflow-hidden relative">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.225391673247!2d108.48521431477318!3d-6.982994294971819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f1686f6a7d3a5%3A0x1030bf6a715c8f20!2sKuningan%2C%20Kuningan%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1621234567890!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="absolute inset-0"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-700 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-32 -mt-32"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center glow">
+                            <span class="text-white font-bold">SPK</span>
+                        </div>
+                        <h3 class="text-xl font-bold">SMK PERTIWI KUNINGAN</h3>
+                    </div>
+                    <p class="text-blue-200 mb-6">Sekolah kejuruan berbasis teknologi dengan kurikulum berbasis kompetensi untuk mencetak lulusan siap kerja.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-blue-300 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-blue-300 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-blue-300 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-blue-300 hover:text-white transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-blue-200 hover:text-white transition animated-underline">Beranda</a></li>
+                        <li><a href="#profil" class="text-blue-200 hover:text-white transition animated-underline">Profil Sekolah</a></li>
+                        <li><a href="#jurusan" class="text-blue-200 hover:text-white transition animated-underline">Program Keahlian</a></li>
+                        <li><a href="#fasilitas" class="text-blue-200 hover:text-white transition animated-underline">Fasilitas</a></li>
+                        <li><a href="#prestasi" class="text-blue-200 hover:text-white transition animated-underline">Prestasi</a></li>
+                        <li><a href="#kontak" class="text-blue-200 hover:text-white transition animated-underline">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Jurusan</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Rekayasa Perangkat Lunak</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Teknik Komputer & Jaringan</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Teknik Sepeda Motor</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Teknik Kendaraan Ringan</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Teknik Ototronik</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition animated-underline">Layanan Perbankan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Kontak Kami</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-blue-300 mt-1 mr-3"></i>
+                            <span class="text-blue-200">Jl. Siliwangi No.26A,Kasturi, Kabupaten Kuningan, Jawa Barat 45521</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-blue-300 mt-1 mr-3"></i>
+                            <span class="text-blue-200">(0232) 875135</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-blue-300 mt-1 mr-3"></i>
+                            <span class="text-blue-200">info@smkpertiwi-kng.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-300 mb-4 md:mb-0">© 2023 SMK Pertiwi Kuningan. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-300 hover:text-white transition animated-underline">Kebijakan Privasi</a>
+                    <a href="#" class="text-blue-300 hover:text-white transition animated-underline">Syarat & Ketentuan</a>
+                    <a href="#" class="text-blue-300 hover:text-white transition animated-underline">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#home" id="back-to-top" class="fixed bottom-8 right-8 bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-4 rounded-full shadow-xl opacity-0 invisible transition-all duration-300 hover:bg-blue-700 transform hover:scale-110 flex items-center justify-center glow">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-in-out'
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('animate__fadeInDown');
+        });
+        
+        // Close mobile menu when clicking on links
+        const mobileLinks = document.querySelectorAll('.nav-link-mobile');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+        
+        // Back to top button
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.remove('opacity-100', 'visible');
+                backToTop.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Create particles
+        const particles = document.querySelector('.particles');
+        for (let i = 0; i < 15; i++) {
+            const li = document.createElement('li');
+            li.style.left = Math.random() * 100 + '%';
+            li.style.width = Math.random() * 30 + 10 + 'px';
+            li.style.height = li.style.width;
+            li.style.animationDelay = Math.random() * 10 + 's';
+            li.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particles.appendChild(li);
+        }
+        
+        // Create floating circles
+        const floatingCircles = document.querySelector('.floating-circles');
+        for (let i = 0; i < 10; i++) {
+            const li = document.createElement('li');
+            li.style.left = Math.random() * 100 + '%';
+            li.style.width = Math.random() * 100 + 50 + 'px';
+            li.style.height = li.style.width;
+            li.style.animationDelay = Math.random() * 15 + 's';
+            li.style.animationDuration = Math.random() * 30 + 15 + 's';
+            floatingCircles.appendChild(li);
+        }
+        
+        // Custom cursor effect
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', function(e) {
+            cursorDot.style.left = e.pageX + 'px';
+            cursorDot.style.top = e.pageY + 'px';
+            
+            cursorOutline.style.left = e.pageX + 'px';
+            cursorOutline.style.top = e.pageY + 'px';
+            
+            // Scale up when hovering interactive elements
+            const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, .hover-effect');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+                    cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        });
+        
+        // Click effect for cursor
+        window.addEventListener('mousedown', () => {
+            cursorDot.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.3)';
+        });
+        
+        window.addEventListener('mouseup', () => {
+            cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+    </script>
+</body>
+</html>
